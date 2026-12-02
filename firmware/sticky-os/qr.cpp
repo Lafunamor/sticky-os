@@ -352,7 +352,7 @@ static void setErr(char *err, size_t cap, const char *msg) {
 }  // namespace
 
 int qrMaxBytes(int version, QrEcc ecc) {
-  if (version < QR_MIN_VERSION || version > QR_MAX_VERSION || (int)ecc < 0 || (int)ecc > 3) return 0;
+  if (version < QR_MIN_VERSION || version > QR_MAX_VERSION || (unsigned)ecc > 3u) return 0;
   int totalCW = TOTAL_CW[version - 1];
   int dataCW = totalCW - (int)EC_PER_BLOCK[ecc][version - 1] * (int)NUM_BLOCKS[ecc][version - 1];
   int headerBits = (version >= 10) ? 20 : 12;  // 4-bit mode + 8/16-bit byte count
@@ -362,7 +362,7 @@ int qrMaxBytes(int version, QrEcc ecc) {
 
 bool qrEncodeBytes(const uint8_t *data, size_t len, QrCode &out, QrEcc ecc) {
   out = QrCode{};
-  if (!data || len == 0 || (int)ecc < 0 || (int)ecc > 3) return false;
+  if (!data || len == 0 || (unsigned)ecc > 3u) return false;
 
   // Choose smallest version 1..10 that fits `len` bytes in Byte mode.
   int version = 0;
